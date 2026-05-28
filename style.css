@@ -1,0 +1,565 @@
+/* ========================================== */
+/* 🎨 奶茶職人培訓系統 - 現代高質感美化樣式表 */
+/* ========================================== */
+
+:root {
+    --primary: #7A4F31;        /* 焙茶焦糖褐 - 主題色 */
+    --primary-light: #F4EBE1;  /* 燕麥奶茶色 - 次要輕柔背景 */
+    --accent: #E58A5B;         /* 泰式奶橘色 - 重點強調 */
+    --bg: #FAF6F0;             /* 法式絹白 - 網頁總背景 */
+    --card-bg: #FFFFFF;        /* 純白卡片 */
+    --text-main: #3C2F2F;      /* 深可可褐 - 內文字體 */
+    --text-muted: #8A7E72;     /* 炭焙灰褐 - 次要字體 */
+    
+    /* 判定狀態色（低飽和度莫蘭迪色系，不刺眼） */
+    --success-bg: #EAF4EC;     
+    --success-text: #2D6A4F;
+    --error-bg: #FDF0ED;
+    --error-text: #B84A39;
+    --warning-bg: #FFF9E6;
+    --warning-text: #B37D14;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-bottom: 110px; /* 為底部導航保留空間 */
+}
+
+/* 頂部固定導覽列 */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(250, 246, 240, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(122, 79, 31, 0.08);
+    text-align: center;
+    padding: 16px;
+}
+
+.top-bar h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+}
+
+/* 頁面切換控制 */
+.page {
+    display: none;
+    padding: 24px 20px;
+    max-width: 520px;
+    margin: 0 auto;
+    animation: pageFadeIn 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 首頁 Hero 卡片大升級 */
+.hero-card {
+    margin-top: 25px;
+    background: var(--card-bg);
+    border-radius: 28px;
+    padding: 45px 30px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(122, 79, 49, 0.05), 0 1px 3px rgba(0,0,0,0.01);
+    border: 1px solid rgba(122, 79, 49, 0.04);
+}
+
+.hero-card h2 {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.hero-card h3 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.hero-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+/* 按鈕極致質感 */
+.main-btn {
+    width: 100%;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 18px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(122, 79, 49, 0.15);
+}
+
+.main-btn:hover {
+    background: #633F26;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(122, 79, 49, 0.2);
+}
+
+.main-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* 內頁大標題 */
+.page-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: var(--primary);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* 摺疊卡片通用設計 */
+.job-card, .info-card, .quiz-card, .equipment-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(122, 79, 49, 0.04);
+    border: 1px solid rgba(122, 79, 49, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 卡片頂部觸發列 */
+.job-header, .info-title {
+    background: var(--card-bg);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+.job-header:hover, .info-title:hover {
+    background: #FAF8F5;
+}
+
+.arrow {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 卡片內文容器 */
+.job-content, .info-content {
+    display: none;
+    padding: 5px 22px 22px 22px;
+    border-top: 1px solid #FAF6F0;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.job-content h4, .info-content h4, .equip-content h4 {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.job-content p, .info-content p {
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.job-content ul, .info-content ul {
+    padding-left: 18px;
+}
+
+.job-content li, .info-content li {
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    line-height: 1.7;
+}
+
+/* 設備介紹雙欄網格 */
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.equipment-card {
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.equipment-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: inline-block;
+    filter: drop-shadow(0 4px 6px rgba(122,79,49,0.1));
+}
+
+.equipment-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.equipment-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* 🍯❄️🔥 設備卡片點擊展開與網格放大樣式 */
+.clickable-equip {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.clickable-equip.expanded {
+    grid-column: span 2;
+    text-align: left;
+    padding: 24px;
+}
+
+.clickable-equip.expanded .equipment-icon,
+.clickable-equip.expanded h3 {
+    display: block;
+    text-align: center;
+}
+
+.clickable-equip .equip-arrow {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.clickable-equip.expanded .equip-arrow {
+    transform: rotate(180deg);
+}
+
+.equip-content {
+    display: none;
+    margin-top: 16px;
+    border-top: 1px solid #FAF6F0;
+    padding-top: 16px;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.clickable-equip.expanded .equip-content {
+    display: block;
+}
+
+/* 話術重點提示泡泡 */
+.highlight-banner {
+    background: var(--warning-bg);
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    color: var(--warning-text);
+    font-size: 13.5px;
+    margin-bottom: 14px;
+    border-left: 4px solid #E6A23C;
+}
+
+/* 測驗專屬 */
+.quiz-card {
+    padding: 24px;
+    position: relative;
+}
+
+.quiz-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    color: var(--text-main);
+    padding-right: 60px;
+}
+
+/* 單選選項現代化按鈕樣式 */
+.quiz-option {
+    display: block;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: #FCFAF7;
+    border: 1px solid rgba(122, 79, 49, 0.08);
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 14.5px;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.quiz-option:hover {
+    background: var(--primary-light);
+    border-color: rgba(122, 79, 49, 0.2);
+}
+
+.quiz-option input[type="radio"] {
+    margin-right: 12px;
+    transform: scale(1.2);
+    accent-color: var(--primary);
+}
+
+/* 答案解析框 */
+.explanation-box {
+    margin: 18px 0 0 0;
+    padding: 14px 16px;
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px 14px 14px 4px;
+    animation: explanationSlideUp 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.explanation-box p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+@keyframes explanationSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 狀態徽章 */
+.status-badge {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.status-badge.correct {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.status-badge.wrong {
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+@keyframes badgePop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 不及格劇烈震動 */
+.shake-effect {
+    animation: cardShake 0.4s ease-in-out;
+    border: 2px solid #F56C6C !important;
+    box-shadow: 0 0 15px rgba(245, 108, 108, 0.2) !important;
+}
+
+@keyframes cardShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* 磨砂玻璃固定底部導航欄 */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 480px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 8px;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(122, 79, 49, 0.12), 0 1px 3px rgba(0,0,0,0.02);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 1000;
+}
+
+.bottom-nav button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 14px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 16px;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.bottom-nav button.active {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* ========================================== */
+/* 🎬 影片彈窗遮罩與響應式佈局 (16:9 橫式) */
+/* ========================================== */
+.video-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(60, 47, 47, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2000;
+    animation: fadeIn 0.3s ease;
+}
+
+.video-modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 800px;
+    background: #FFFFFF;
+    padding: 12px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -45px;
+    right: 5px;
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.video-modal-close:hover {
+    color: var(--accent);
+}
+
+.video-container, .job-video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 橫式比例 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(122, 79, 49, 0.08);
+}
+
+.video-container iframe, .job-video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 🎬 專屬 YouTube Shorts 直式影音比例外框 (9:16 直式) */
+.job-shorts-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 135%; /* 專屬直式短影音黃金比例 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    margin: 0 auto 16px auto;
+    box-shadow: 0 4px 15px rgba(122, 79, 49, 0.08);
+    max-width: 320px; /* 防止寬度拉得太長變形 */
+}
+
+.job-shorts-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* ========================================== */
+/* 🎬 崗位卡片內部 實際演練 超連結按鈕 */
+/* ========================================== */
+.practice-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    border: 1px solid rgba(122, 79, 49, 0.1);
+}
+
+.practice-link-btn:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(122, 79, 49, 0.12);
+}
+
+.practice-link-btn:active {
+    transform: translateY(0);
+}

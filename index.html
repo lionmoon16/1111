@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>奶茶職人培訓系統</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <h1>奶茶職人培訓系統</h1>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="hero-card">
+            <h2>Unit 01</h2>
+            <h3>工作崗位與設備認識</h3>
+            <p>歡迎加入飲料店員工培訓系統，在這裡掌握核心營運 SOP，成就專業茶飲職人精神。</p>
+            <button class="main-btn" onclick="openVideoModal()">開始學習</button>
+        </div>
+    </section>
+
+    <section id="jobs" class="page">
+        <h2 class="page-title">工作站職責與標準</h2>
+<!-- 櫃檯手 -->
+        <div class="job-card">
+            <div class="job-header" onclick="toggleCard(this)">
+                <span>櫃檯手 Counter / Cashier</span>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="job-content">
+                <!-- 櫃檯手專屬培訓影片 -->
+                <div class="job-video-container">
+                    <iframe src="https://www.youtube.com/embed/-VNr8RfAnIk" 
+                            title="櫃檯手培訓影片" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <h4>核心目標</h4>
+                <p>門市的顏面與指揮塔，負責掌控進單節奏、金流準確與顧客滿意度。</p>
+                <h4>工作內容</h4>
+                <ul>
+                    <li>熱情招呼客人與點餐，確認甜度、冰量與付款方式</li>
+                    <li>協助推銷新品與線上點餐，處理外送平台訂單</li>
+                    <li>負責收銀與交班清點，補充吸管、杯子與發票紙</li>
+                    <li>處理客訴與協調重做飲料，確認封膜與杯貼內容</li>
+                </ul>
+
+                <!-- 🔥 新增：實際演練超連結按鈕 -->
+                <div style="margin-top: 18px; border-top: 1px dashed rgba(122, 79, 49, 0.15); padding-top: 14px;">
+                    <a href="https://youtube.com/shorts/cHXDM9ja5XM" target="_blank" class="practice-link-btn">
+                        🎬 實際演練教學
+                    </a>
+                </div>
+            </div>
+        </div>
+
+       <!-- 吧台手 -->
+        <div class="job-card">
+            <div class="job-header" onclick="toggleCard(this)">
+                <span>吧台手 Barista / Shaker</span>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="job-content">
+                <!-- 吧台手專屬培訓影片 -->
+                <div class="job-video-container">
+                    <iframe src="https://www.youtube.com/embed/3Bqf4Uq165A" 
+                            title="吧台手培訓影片" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <h4>核心目標</h4>
+                <p>產能核心引擎，負責飲料製作、品質穩定與設備維護。</p>
+                <h4>工作內容</h4>
+                <ul>
+                    <li>依照 SOP 調製飲品，控制糖量、冰量與攪拌秒數</li>
+                    <li>依訂單順序出杯，觀察茶湯與配料（珍珠）品質</li>
+                    <li>補充果糖、冰塊與原料，隨時清潔雪克杯與量杯</li>
+                    <li>茶桶茶湯剩 1/3 時，主動通知後場補茶</li>
+                </ul>
+
+                <!-- 🔥 新增：吧台手實際演練超連結按鈕 -->
+                <div style="margin-top: 18px; border-top: 1px dashed rgba(122, 79, 49, 0.15); padding-top: 14px;">
+                    <a href="https://youtube.com/shorts/z1nwosGXngc" target="_blank" class="practice-link-btn">
+                        🎬 實際演練教學
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 備料手 -->
+        <div class="job-card">
+            <div class="job-header" onclick="toggleCard(this)">
+                <span>備料手 Preparation / BOH</span>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="job-content">
+                <!-- 備料手專屬培訓影片 -->
+                <div class="job-video-container">
+                    <iframe src="https://www.youtube.com/embed/i4tkDwn5Fb0" 
+                            title="備料手培訓影片" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <h4>核心目標</h4>
+                <p>營運的後勤心臟，負責食材安全與庫存管理。</p>
+                <h4>工作內容</h4>
+                <ul>
+                    <li>依照 SOP 煮製基底茶，製作奶蓋、生乳與糖水</li>
+                    <li>煮製珍珠、粉角與小芋圓，並立刻貼上賞味期限標籤</li>
+                    <li>執行物料 FIFO 先進先出原則，低庫存時立刻回報店長</li>
+                    <li>清洗茶桶與鍋具，嚴格維持後場整潔與食品衛生</li>
+                </ul>
+
+                <!-- 🔥 新增：備料手實際演練超連結按鈕 -->
+                <div style="margin-top: 18px; border-top: 1px dashed rgba(122, 79, 49, 0.15); padding-top: 14px;">
+                    <a href="https://youtube.com/shorts/jwTriooZYac" target="_blank" class="practice-link-btn">
+                        🎬 實際演練教學
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipment" class="page">
+        <h2 class="page-title">核心設備認識</h2>
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <div class="equipment-icon">🧋</div>
+                <h3>封口機</h3>
+                <p>嚴密緊封杯口，確保外帶外送飲品絕不外漏。</p>
+            </div>
+            <div class="equipment-card">
+                <div class="equipment-icon">🥤</div>
+                <h3>雪克杯</h3>
+                <p>藉由急速搖製混合，完美調和茶湯與冰塊比例。</p>
+            </div>
+            <div class="equipment-card">
+                <div class="equipment-icon">📏</div>
+                <h3>量杯</h3>
+                <p>精準控制毫升數，確保每杯飲品風味完全一致。</p>
+            </div>
+
+            <div class="equipment-card clickable-equip" onclick="toggleEquipmentCard(this)">
+                <div class="equipment-icon">🍯</div>
+                <h3>果糖機 <span class="equip-arrow">▼</span></h3>
+                <p class="equip-short-desc">微電腦控制出糖，提供各甜度規格精準克數。</p>
+                <div class="equip-content">
+                    <div class="job-video-container" onclick="event.stopPropagation();">
+                        <iframe src="https://www.youtube.com/embed/FV-UCsL_DPo" 
+                                title="果糖機操作培訓影片" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <h4>每日核心操作</h4>
+                    <ul style="text-align: left; padding-left: 18px; font-size: 13px; color: var(--text-main); margin-top: 8px;">
+                        <li>開班確認果糖總量高於安全線（至少 1/3 杯）</li>
+                        <li>出糖口定時使用溫開水擦拭，避免糖蜜結晶阻塞</li>
+                        <li>每週依 SOP 進行定量落差校正，確保克數精準</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="equipment-card clickable-equip" onclick="toggleEquipmentCard(this)">
+                <div class="equipment-icon">❄️</div>
+                <h3>製冰機 <span class="equip-arrow">▼</span></h3>
+                <p class="equip-short-desc">穩定產出標準冰塊，維持店鋪不間斷高產能製冰。</p>
+                <div class="equip-content">
+                    <div class="job-video-container" onclick="event.stopPropagation();">
+                        <iframe src="https://www.youtube.com/embed/Pzn7s2N8NsM" 
+                                title="製冰機操作培訓影片" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <h4>每日核心操作</h4>
+                    <ul style="text-align: left; padding-left: 18px; font-size: 13px; color: var(--text-main); margin-top: 8px;">
+                        <li>取冰時務必使用專用冰鏟，嚴禁用杯子直接搯冰</li>
+                        <li>使用完畢後冰鏟必須放回專用消毒置放盒，冰槽門隨手關緊</li>
+                        <li>定期巡檢機房進風口濾網，每週執行冰槽內部消毒與清洗</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="equipment-card clickable-equip" onclick="toggleEquipmentCard(this)">
+                <div class="equipment-icon">🔥</div>
+                <h3>加熱器 <span class="equip-arrow">▼</span></h3>
+                <p class="equip-short-desc">快速穩定加熱茶湯與調理包，確保熱飲出杯溫度達標。</p>
+                <div class="equip-content">
+                    <div class="job-shorts-container" onclick="event.stopPropagation();">
+                        <iframe src="https://www.youtube.com/embed/qQs0QLcpErY" 
+                                title="加熱器操作培訓影片" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <h4>每日核心操作</h4>
+                    <ul style="text-align: left; padding-left: 18px; font-size: 13px; color: var(--text-main); margin-top: 8px;">
+                        <li>開啟加熱前，務必確認內部水量已達安全水位線（嚴禁空燒）</li>
+                        <li>設定溫度需嚴格遵循各品項標準，加熱完畢後開蓋注意防燙傷</li>
+                        <li>每日打烊交班時，需徹底排空剩餘茶湯並刷洗內膽，保持乾淨</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="settings" class="page">
+        <h2 class="page-title">參數與行政設定</h2>
+
+        <div class="info-card">
+            <div class="info-title" onclick="toggleCard(this)">
+                <span>1. 糖機設定參數 (cc)</span> <span class="arrow">▼</span>
+            </div>
+            <div class="info-content">
+                <p><strong>M1 (中杯標準):</strong> 全54 / 少41 / 半30 / 微18 / 一分5</p>
+                <p><strong>M2 (中杯特調):</strong> 全60 / 少45 / 半37 / 微26</p>
+                <p><strong>L1 (大杯標準):</strong> 全71 / 少54 / 半41 / 微30 / 一分12</p>
+                <p><strong>L2 (大杯特調):</strong> 全80 / 少60 / 半45 / 微37</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title" onclick="toggleCard(this)">
+                <span>2. 雪克杯冰量刻度標準</span> <span class="arrow">▼</span>
+            </div>
+            <div class="info-content">
+                <ul>
+                    <li><strong>去冰：</strong>補滿冰塊至雪克杯 200 線</li>
+                    <li><strong>微冰：</strong>補滿冰塊至雪克杯 300 線</li>
+                    <li><strong>少冰：</strong>補滿冰塊至雪克杯 400 線</li>
+                    <li><strong>全冰 M：</strong>補滿冰塊至雪克杯 500 線</li>
+                    <li><strong>全冰 L：</strong>補滿冰塊至 滿杯狀態</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title" onclick="toggleCard(this)">
+                <span>3. 門市營運時間規章</span> <span class="arrow">▼</span>
+            </div>
+            <div class="info-content">
+                <h4>平日 (週一至週五)</h4>
+                <p>開班：10:30 ｜ 營業時間：11:30 ~ 01:00</p>
+                <h4 style="margin-top: 10px;">假日 (週六、週日)</h4>
+                <p>開班：11:00 ｜ 營業時間：12:00 ~ 01:00</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title" onclick="toggleCard(this)">
+                <span>4. 外送平台開放時間</span> <span class="arrow">▼</span>
+            </div>
+            <div class="info-content">
+                <h4>🟢 UberEats</h4>
+                <ul>
+                    <li><strong>平日：</strong>11:15 - 00:40 ｜ <strong>假日：</strong>11:45 - 00:40</li>
+                </ul>
+                <h4 style="margin-top: 12px;">🐼 FoodPanda</h4>
+                <ul>
+                    <li><strong>平日：</strong>00:00 - 00:40 & 11:20 - 23:59</li>
+                    <li><strong>假日：</strong>00:00 - 00:40 & 11:50 - 23:59</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title" onclick="toggleCard(this)">
+                <span>5. 零錢袋重量與金額標準</span> <span class="arrow">▼</span>
+            </div>
+            <div class="info-content">
+                <p style="margin-bottom: 8px; font-weight: 600; color: var(--text-muted);">※ 交接班秤重打包盤點標準：</p>
+                <ul>
+                    <li><strong>50元硬幣：</strong>1,000元 / 袋（含袋重 10g）</li>
+                    <li><strong>10元硬幣：</strong>1,000元 / 袋（含袋重 7g - 總重 750g）</li>
+                    <li><strong>5元硬幣：</strong>500元 / 袋（含袋重 4g - 總重 445g）</li>
+                    <li><strong>1元硬幣：</strong>100元 / 袋（含袋重 3g - 總重 380g）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title" onclick="toggleCard(this)">
+                <span>6. 櫃檯點餐服務話術指南</span> <span class="arrow">▼</span>
+            </div>
+            <div class="info-content">
+                <div class="highlight-banner">
+                    💡 核心宗旨：客人優先、速度第一、引導線上點餐、主動補吸管。
+                </div>
+
+                <h4>🗣️ 情境客座應對</h4>
+                <ul>
+                    <li><strong>忙碌時：</strong>先向客人點頭致意喊「親切稍等一下哦！」</li>
+                    <li><strong>排隊時：</strong>「甜度冰塊先想好，載具 Linepay 現金先準備！」</li>
+                    <li><strong>點餐時：</strong>「要喝什麼？/ 甜度冰塊？/ 需要袋子嗎？（務必複誦飲品確認）」</li>
+                    <li><strong>結帳時：</strong>「載具要嗎？/ Linepay有綁載具嗎？有的話一起刷就好囉，沒有幫我分開刷 / Linepay 幫我放這邊（手勢引導）。」</li>
+                </ul>
+
+                <h4 style="margin-top: 14px; color: var(--accent);">✨ 猶豫客專屬推薦法 (Recommendations)</h4>
+                <ul style="list-style-type: square;">
+                    <li><strong>新品推薦：</strong>「可以試試我們最新的<b>『烤地瓜小芋圓』</b>系列，冬天熱熱喝很適合！」</li>
+                    <li><strong>清爽純茶：</strong>「<b>『迎20蘭影』</b>是台茶20號文山包種茶，帶有優雅蘭花香，非常清爽。」</li>
+                    <li><strong>水果風味：</strong>「喜歡水果的話推薦<b>『迎20橙光』</b>，是用迎20包種搭配柳橙原汁。」</li>
+                    <li><strong>無咖啡因：</strong>「怕睡不著可以喝<b>『黃金玄米蕎麥』</b>，這是全新升級的，完全無咖啡因喔！」</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="page">
+        <h2 class="page-title">奶茶職人必修檢定</h2>
+        
+        <form id="quiz-form">
+            <div class="quiz-card" id="q1-card">
+                <h3>Q1. 櫃檯手最主要的核心目標是什麼？</h3>
+                <label class="quiz-option"><input type="radio" name="q1" value="A"> A. 負責煮茶與備料</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="B"> B. 負責設備維修</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="C"> C. 掌控進單節奏、金流與顧客滿意度</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="D"> D. 負責外送騎手管理</label>
+            </div>
+
+            <div class="quiz-card" id="q2-card">
+                <h3>Q2. 當客人靠近櫃檯時，第一件應該做的事情是？</h3>
+                <label class="quiz-option"><input type="radio" name="q2" value="A"> A. 等客人先開口</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="B"> B. 先做自己的事情</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="C"> C. 主動眼神接觸並招呼客人</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="D"> D. 直接詢問付款方式</label>
+            </div>
+
+            <div class="quiz-card" id="q3-card">
+                <h3>Q3. 以下哪一項是吧台手的工作內容？</h3>
+                <label class="quiz-option"><input type="radio" name="q3" value="A"> A. 點收零錢袋</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="B"> B. 貼賞味期限標籤</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="C"> C. 飲品調製與品質控管</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="D"> D. 接聽電話訂單</label>
+            </div>
+
+            <div class="quiz-card" id="q4-card">
+                <h3>Q4. 所有煮好的物料都必須貼上什麼？</h3>
+                <label class="quiz-option"><input type="radio" name="q4" value="A"> A. 店長簽名</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="B"> B. 產品價格</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="C"> C. 賞味期限標籤</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="D"> D. 外送貼紙</label>
+            </div>
+
+            <div class="quiz-card" id="q5-card">
+                <h3>Q5. 中杯標準全糖的糖量是多少？</h3>
+                <label class="quiz-option"><input type="radio" name="q5" value="A"> A. 41cc</label>
+                <label class="quiz-option"><input type="radio" name="q5" value="B"> B. 54cc</label>
+                <label class="quiz-option"><input type="radio" name="q5" value="C"> C. 71cc</label>
+                <label class="quiz-option"><input type="radio" name="q5" value="D"> D. 80cc</label>
+            </div>
+
+            <div class="quiz-card" id="q6-card">
+                <h3>Q6. 「少冰」的冰量標準是雪克杯哪一條線？</h3>
+                <label class="quiz-option"><input type="radio" name="q6" value="A"> A. 200線</label>
+                <label class="quiz-option"><input type="radio" name="q6" value="B"> B. 300線</label>
+                <label class="quiz-option"><input type="radio" name="q6" value="C"> C. 400線</label>
+                <label class="quiz-option"><input type="radio" name="q6" value="D"> D. 滿杯</label>
+            </div>
+
+            <div class="quiz-card" id="q7-card">
+                <h3>Q7. 當客人抱怨飲料做錯時，櫃檯手第一時間應該怎麼做？</h3>
+                <label class="quiz-option"><input type="radio" name="q7" value="A"> A. 告訴客人是吧台的問題</label>
+                <label class="quiz-option"><input type="radio" name="q7" value="B"> B. 請客人重新排隊</label>
+                <label class="quiz-option"><input type="radio" name="q7" value="C"> C. 先安撫顧客並立即協調重做</label>
+                <label class="quiz-option"><input type="radio" name="q7" value="D"> D. 假裝沒聽到</label>
+            </div>
+
+            <div class="quiz-card" id="q8-card">
+                <h3>Q8. 吧台手發現珍珠口感過硬時，應該怎麼處理？</h3>
+                <label class="quiz-option"><input type="radio" name="q8" value="A"> A. 繼續正常販售</label>
+                <label class="quiz-option"><input type="radio" name="q8" value="B"> B. 加更多糖水</label>
+                <label class="quiz-option"><input type="radio" name="q8" value="C"> C. 停止出杯並回報</label>
+                <label class="quiz-option"><input type="radio" name="q8" value="D"> D. 等客人反應再說</label>
+            </div>
+
+            <div class="quiz-card" id="q9-card">
+                <h3>Q9. 備料手在庫存低於安全水位時應該：</h3>
+                <label class="quiz-option"><input type="radio" name="q9" value="A"> A. 自行忽略</label>
+                <label class="quiz-option"><input type="radio" name="q9" value="B"> B. 等下一班處理</label>
+                <label class="quiz-option"><input type="radio" name="q9" value="C"> C. 立即通報店長叫貨</label>
+                <label class="quiz-option"><input type="radio" name="q9" value="D"> D. 先停止營業</label>
+            </div>
+
+            <div class="quiz-card" id="q10-card">
+                <h3>Q10. 忙碌時櫃檯人員面對排隊顧客，最適合的話術是？</h3>
+                <label class="quiz-option"><input type="radio" name="q10" value="A"> A. 「不要急啦。」</label>
+                <label class="quiz-option"><input type="radio" name="q10" value="B"> B. 「稍等一下，甜度冰塊可以先想好喔！」</label>
+                <label class="quiz-option"><input type="radio" name="q10" value="C"> C. 「等一下再來。」</label>
+                <label class="quiz-option"><input type="radio" name="q10" value="D"> D. 「現在很忙。」</label>
+            </div>
+
+            <button type="button" class="main-btn" onclick="submitQuiz()">提交檢定答案</button>
+        </form>
+
+        <div id="quiz-result" class="quiz-card" style="display: none; margin-bottom: 20px; text-align: center;">
+            <h3 id="result-score" style="font-size: 22px; color: var(--primary); padding-right: 0;"></h3>
+            <p id="result-feedback" style="margin-top: 10px; font-size: 14.5px; line-height: 1.6;"></p>
+            <button type="button" class="main-btn" style="background: var(--text-main); margin-top: 20px;" onclick="resetQuiz()">重新挑戰</button>
+        </div>
+    </section>
+
+    <div id="video-modal" class="video-modal">
+        <div class="video-modal-content">
+            <span class="video-modal-close" onclick="closeVideoModal()">&times;</span>
+            <div class="video-container">
+                <iframe id="promo-video" 
+                        src="https://www.youtube.com/embed/8kUbr66QTJQ?enablejsapi=1" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="active" onclick="showPage('home')">首頁</button>
+        <button onclick="showPage('jobs')">崗位</button>
+        <button onclick="showPage('equipment')">設備</button>
+        <button onclick="showPage('settings')">設定</button>
+        <button onclick="showPage('quiz')">測驗</button>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="sketch.js"></script>
+</body>
+</html>
